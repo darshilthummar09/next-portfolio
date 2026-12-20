@@ -2,10 +2,10 @@ import { TimelineEntry } from "@/interfaces";
 
 const educations: TimelineEntry[] = [
   {
-    degree: "Master of Computer Application",
+    degree: "Master of Computer Applications",
     educations: [
       {
-        institute: "Department of computer science, VNSGU",
+        institute: "Department of Computer Science, VNSGU",
         startDate: "Aug 2023",
         endDate: "May 2025",
         location: "Surat, Gujarat, India",
@@ -14,10 +14,10 @@ const educations: TimelineEntry[] = [
     ],
   },
   {
-    degree: "Bachelor of Computer Application",
+    degree: "Bachelor of Computer Applications",
     educations: [
       {
-        institute: "Sutex bank college of computer application and science",
+        institute: "Sutex Bank College of Computer Applications and Science",
         startDate: "Aug 2019",
         endDate: "May 2022",
         location: "Surat, Gujarat, India",
@@ -29,7 +29,7 @@ const educations: TimelineEntry[] = [
     degree: "Higher Secondary Certificate (12th)",
     educations: [
       {
-        institute: "JB & KARP VIDYA SANKUL - LASKANA",
+        institute: "JB & Karp Vidya Sankul, Laskana",
         startDate: "2018-19",
         location: "Surat, Gujarat, India",
         // percentage: "64.33%",
@@ -40,7 +40,7 @@ const educations: TimelineEntry[] = [
     degree: "Secondary School Certificate (10th)",
     educations: [
       {
-        institute: "JB & KARP VIDYA SANKUL - LASKANA",
+        institute: "JB & Karp Vidya Sankul, Laskana",
         startDate: "2016-17",
         location: "Surat, Gujarat, India",
         // percentage: " 72%",

@@ -17,7 +17,7 @@ export const navMenus: INavItem[] = [
     icon: "bi bi-briefcase-fill",
   },
   {
-    name: "Experiences",
+    name: "Experience",
     link: "/#experiences",
     icon: "bi bi-clock-history", // Replace with a valid icon
   },

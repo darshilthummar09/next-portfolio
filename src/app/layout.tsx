@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Cinzel, Syne, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/Components/UI/Header";
 import ScrollToTop from "@/Components/common/ScrollToTop";
@@ -7,19 +7,15 @@ import { navMenus } from "../data/navItems";
 import Footer from "@/Components/UI/Footer";
 import MotionProvider from "@/Components/common/MotionProvider";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
   subsets: ["latin"],
 });
 
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
+  weight: "400",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -159,13 +155,9 @@ export default function RootLayout({
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/dt-mark-favicon.svg" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-        />
       </head>
       <body
-        className={`${outfit.variable} ${cinzel.variable} ${syne.variable} ${jetbrains.variable} antialiased selection:bg-[#D4AF37] selection:text-black`}
+        className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrains.variable} antialiased`}
       >
         <script
           type="application/ld+json"
@@ -199,7 +191,7 @@ export default function RootLayout({
         />
 
         <MotionProvider>
-          <div className="lg:px-10">{children}</div>
+          <main>{children}</main>
           <Header className="app_nav" navItems={navMenus} />
           <Footer />
           <ScrollToTop />

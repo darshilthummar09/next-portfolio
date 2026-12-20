@@ -1,31 +1,37 @@
-import Link from "next/link";
-import Image from "next/image";
+import type { IconType } from "react-icons";
+import { LuArrowUpRight, LuBriefcase, LuGithub, LuLink, LuLinkedin, LuTwitter } from "react-icons/lu";
 
-const ContactButton = ({ name, text, icon, iconImage, url, className }: any) => {
+const iconFor: Record<string, IconType> = {
+  GitHub: LuGithub,
+  LinkedIn: LuLinkedin,
+  Twitter: LuTwitter,
+  Upwork: LuBriefcase,
+};
+
+type ContactButtonProps = {
+  name?: string;
+  text: string;
+  url: string;
+};
+
+const ContactButton = ({ name, text, url }: ContactButtonProps) => {
+  const Icon = (name && iconFor[name]) || LuLink;
   return (
-    <Link href={url} target="_blank" className={className}>
-      <span className="flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 shrink-0 text-base leading-none transition-all duration-300 group-hover:bg-[var(--primaryColor)] group-hover:border-[var(--primaryColor)]">
-        {iconImage ? (
-          <Image
-            src={iconImage}
-            alt={`${text} logo`}
-            width={18}
-            height={18}
-            className="w-[18px] h-[18px] object-contain"
-          />
-        ) : icon ? (
-          <i className={icon} />
-        ) : null}
-      </span>
-      <span className="flex flex-col items-start min-w-0 text-left">
-        <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/35">
-          {name}
-        </span>
-        <span className="text-sm font-medium text-white/90 truncate max-w-[9rem]">
-          {text}
-        </span>
-      </span>
-    </Link>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex h-14 items-center gap-3 rounded-[10px] px-3 transition-colors duration-150 hover:bg-[var(--raised)]"
+    >
+      <Icon size={18} strokeWidth={1.5} className="shrink-0 text-muted" />
+      <span className="w-20 shrink-0 text-[15px] text-primary">{name}</span>
+      <span className="meta min-w-0 truncate">{text}</span>
+      <LuArrowUpRight
+        size={16}
+        strokeWidth={1.5}
+        className="ml-auto shrink-0 text-muted transition-colors duration-150 group-hover:text-primary"
+      />
+    </a>
   );
 };
 

@@ -1,44 +1,26 @@
-"use client";
-
 import type { TimelineEntry } from "@/interfaces";
-import React from "react";
-import { motion } from "framer-motion";
 
 const Education = ({ data }: { data: TimelineEntry }) => {
   return (
-    <div className="w-full space-y-4">
+    <>
       {data.educations.map((item, index) => (
-        <motion.div
+        <div
           key={index}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: index * 0.05 }}
-          viewport={{ amount: 0.2 }}
-          className="section-surface p-5 border border-white/10"
+          className="flex flex-col gap-1 border-t border-[var(--hairline)] py-4 first:border-t-0 first:pt-0 last:pb-0"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 className="text-lg font-semibold text-[var(--primaryColor)]">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h4 className="text-[15px] font-medium leading-[22px] text-primary">
               {data.degree}
-            </h3>
-            <span className="text-xs uppercase tracking-[0.2em] text-[var(--textColorLight)]">
-              {item.startDate} - {item.endDate}
+            </h4>
+            <span className="meta shrink-0 tabular-nums">
+              {item.endDate ? `${item.startDate} – ${item.endDate}` : item.startDate}
             </span>
           </div>
-          <p className="text-sm text-[var(--textColorLight)] mt-2">
-            {item.institute}
-          </p>
-          <p className="text-xs text-[var(--textColorLight)] mt-1">
-            {item.location}
-          </p>
-          {/* <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-xs text-[var(--textColorLight)]">
-            {item?.cgpa ? "CGPA" : "Percentage"}:{" "}
-            <span className="text-[var(--textColor)]">
-              {item?.cgpa ? item.cgpa : item.percentage}
-            </span>
-          </div> */}
-        </motion.div>
+          <p className="text-[14px] leading-[20px] text-secondary">{item.institute}</p>
+          <p className="text-[13px] leading-[20px] text-muted">{item.location}</p>
+        </div>
       ))}
-    </div>
+    </>
   );
 };
 

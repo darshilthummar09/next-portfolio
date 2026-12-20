@@ -5,7 +5,7 @@ const ResponsiveBox = (props: Readonly<CoreComponentsProps>) => {
 
   return (
     <div
-      className={`relative flex flex-col w-full h-auto p-0 mx-auto my-0 ${allowOverflow ? "overflow-visible" : "overflow-hidden"} transition duration-300 ease-in-out perspective-1200 preserve-3d ${classNames}`}
+      className={`relative flex flex-col w-full h-auto p-0 mx-auto my-0 ${allowOverflow ? "overflow-visible" : "overflow-hidden"} ${classNames}`}
       id={id}
       ref={elementRef}
       onClick={onClick}

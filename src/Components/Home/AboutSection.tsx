@@ -1,11 +1,10 @@
-"use client";
-
 import ResponsiveBox from "../core/ResponsiveBox";
 import ConstrainedBox from "../core/constrained-box";
 import SectionTitle from "../common/SectionTitle";
 import education from "../../data/education";
 import Education from "../UI/Education";
 import Image from "next/image";
+import { LuDownload } from "react-icons/lu";
 
 const techStack = [
   { name: "MongoDB", icon: "/skills/mongodb.svg" },
@@ -18,87 +17,76 @@ const techStack = [
 
 const AboutSection = ({ id }: { id: string }) => {
   return (
-    <ResponsiveBox
-      classNames="flex flex-col items-center justify-center section-padding relative"
-      id={id}
-    >
-      <ConstrainedBox classNames="relative z-10 w-full">
-        <div className="mb-8">
-          <SectionTitle>About Me</SectionTitle>
-        </div>
+    <ResponsiveBox classNames="section-padding" id={id}>
+      <ConstrainedBox classNames="w-full">
+        <SectionTitle>About</SectionTitle>
 
-        <section className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8">
-          <article className="glass-panel p-8 sm:p-12 flex flex-col gap-6 rounded-3xl self-start">
-            <div className="flex items-center gap-6">
-              <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-[var(--primaryColor)]/30">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+          <article className="card flex flex-col p-6 md:p-8">
+            <div className="flex items-center gap-4">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[var(--hairline-strong)]">
                 <Image
                   src="/darshilthummar.JPG"
                   alt="Darshil Thummar"
                   fill
+                  sizes="64px"
                   className="object-cover"
-                  priority
                 />
               </div>
-              <div>
-                <h3 className="font-display text-3xl font-bold tracking-tight text-white mb-2">Darshil Thummar</h3>
-                <p className="font-mono text-sm text-[var(--primaryColor)] uppercase tracking-widest">
-                  Full Stack Developer
+              <div className="flex flex-col gap-1">
+                <h3 className="text-[20px] font-medium leading-[28px] text-primary">
+                  Darshil Thummar
+                </h3>
+                <p className="text-[14px] leading-[20px] text-secondary">
+                  Full stack developer
                 </p>
               </div>
             </div>
 
-            <div className="space-y-6 text-[var(--textColorLight)] text-lg font-sans font-light leading-[1.8]">
+            <div className="mt-6 flex flex-col gap-4 text-[16px] leading-[26px] text-secondary">
               <p>
-                I am a full stack developer focused on building scalable web
-                products with clean architecture and fast UX. I care about
-                thoughtful design, strong APIs, and maintainable codebases.
+                I&apos;m a full stack developer who builds web products with a
+                clear architecture and a fast interface. I care about careful
+                design, solid APIs and code that stays easy to change.
               </p>
               <p>
-                My day-to-day stack revolves around MongoDB, Express, React, Node.js, and
-                TypeScript. I enjoy building applications that feel smooth, dependable, and highly premium.
+                Day to day I work with MongoDB, Express, React, Node.js and
+                TypeScript, and I aim for apps that feel smooth and dependable.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4">
+            <div className="mt-6 flex flex-wrap gap-2">
               {techStack.map(({ name, icon }) => (
-                <div
-                  key={name}
-                  className="flex items-center gap-4 bg-white/5 border border-white/10 px-4 py-3 rounded-2xl hover:border-[var(--primaryColor)]/50 transition-colors"
-                >
-                  <Image src={icon} alt={`${name} logo`} width={24} height={24} />
-                  <span className="text-sm font-medium text-white/90">{name}</span>
-                </div>
+                <span key={name} className="tag">
+                  <Image src={icon} alt="" width={14} height={14} />
+                  {name}
+                </span>
               ))}
             </div>
 
             <div className="mt-8">
               <a
-                className="premium-button"
+                className="btn btn-secondary"
                 href="/Darshil-Thummar-Resume.pdf"
                 download="Darshil_Thummar_Resume.pdf"
-                title="Download Resume"
               >
-                Download Resume
+                <LuDownload size={16} strokeWidth={1.5} className="text-muted" />
+                Download resume
               </a>
             </div>
           </article>
 
-          <aside className="glass-panel p-8 sm:p-6 self-start rounded-3xl">
-            <div className="mb-6">
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-[var(--primaryColor)]">
-                Education
-              </p>
-              <h3 className="font-display text-3xl font-bold mt-3 text-white">
-                Academic Background
-              </h3>
-            </div>
-            <div className="space-y-4">
+          <aside className="card p-6 md:p-8">
+            <h3 className="text-[20px] font-medium leading-[28px] text-primary">
+              Education
+            </h3>
+            <div className="mt-4">
               {education.map((edu, i) => (
                 <Education key={`education-${i}`} data={edu} />
               ))}
             </div>
           </aside>
-        </section>
+        </div>
       </ConstrainedBox>
     </ResponsiveBox>
   );

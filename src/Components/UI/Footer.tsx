@@ -1,71 +1,39 @@
-import React from "react";
+import DTMark from "./DTMark";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/darshilthummar09", external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/darshil-thummar-50bb8b216", external: true },
+  { label: "Resume", href: "/Darshil-Thummar-Resume.pdf", download: true },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-[var(--background)] py-12 border-t border-white/5" role="contentinfo">
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          
-          <div className="flex flex-col items-center md:items-start">
-            <a
-              href="https://darshilthummar.vercel.app"
-              title="Darshil Thummar"
-              className="font-display text-2xl font-bold text-white tracking-tight hover:text-[var(--primaryColor)] transition-colors"
-            >
-              Darshil Thummar
-            </a>
-            <p className="text-sm text-[var(--textColorLight)] font-mono uppercase tracking-wider mt-2">
-              Full Stack Developer
-            </p>
-          </div>
-
-          <nav>
-            <ul className="flex gap-8 text-sm text-white/70 font-mono uppercase tracking-widest">
-              <li>
-                <a
-                  href="https://github.com/darshilthummar09"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Darshil Thummar GitHub"
-                  className="hover:text-[var(--primaryColor)] transition-colors"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/darshil-thummar-50bb8b216"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Darshil Thummar LinkedIn"
-                  className="hover:text-[var(--primaryColor)] transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/Darshil-Thummar-Resume.pdf"
-                  download
-                  title="Download Darshil Thummar Resume"
-                  className="hover:text-[var(--primaryColor)] transition-colors"
-                >
-                  Resume
-                </a>
-              </li>
-            </ul>
-          </nav>
+    <footer className="w-full border-t border-[var(--hairline)]" role="contentinfo">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8">
+        <div className="flex items-center gap-3">
+          <DTMark className="h-6 w-6 text-[var(--primaryColor)]" />
+          <span className="text-[14px] text-secondary">
+            © {currentYear} Darshil Thummar
+          </span>
         </div>
-
-        <div className="w-full h-[1px] bg-white/5 my-8" />
-
-        <div className="flex justify-center">
-          <p className="text-xs text-[var(--textColorLight)] font-mono tracking-widest uppercase">
-            &copy; {currentYear} DARSHIL THUMMAR. ALL RIGHTS RESERVED.
-          </p>
-        </div>
+        <nav aria-label="Footer">
+          <ul className="flex gap-6 text-[14px]">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...(link.download ? { download: true } : {})}
+                  className="text-secondary transition-colors duration-150 hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

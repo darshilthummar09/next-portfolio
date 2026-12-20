@@ -6,20 +6,14 @@ import ResponsiveBox from "../core/ResponsiveBox";
 
 const ExperienceSection = ({ id }: { id: string }) => {
   return (
-    <ResponsiveBox
-      classNames="flex flex-col items-center justify-center section-padding relative bg-[var(--background)]"
-      id={id}
-    >
-      <ConstrainedBox classNames="relative z-10 w-full">
-        <div className="mb-8">
-          <SectionTitle>Experience</SectionTitle>
-          <p className="mt-3 text-[var(--textColorLight)] text-lg max-w-2xl font-light leading-relaxed">
-            Roles and collaborations where I delivered production-ready web
-            products, APIs, and interactive interfaces.
-          </p>
+    <ResponsiveBox classNames="section-padding" id={id}>
+      <ConstrainedBox classNames="w-full">
+        <SectionTitle description="Roles where I shipped production web products, APIs and interfaces">
+          Experience
+        </SectionTitle>
+        <div className="mt-10">
+          <ExperienceCard data={experiences} />
         </div>
-        
-        <ExperienceCard data={experiences} />
       </ConstrainedBox>
     </ResponsiveBox>
   );

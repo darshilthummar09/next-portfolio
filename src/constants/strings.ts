@@ -7,7 +7,7 @@ class Strings {
   static github = "GitHub";
   static githubIcon = "bi bi-github";
   static githubLink = "https://github.com/darshilthummar09";
-  static githubUsername = "darshuilthummar09";
+  static githubUsername = "darshilthummar09";
 
   static linkedIn = "LinkedIn";
   static linkedInIcon = "bi bi-linkedin text-[#0d6efd]";

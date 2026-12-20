@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { LuMenu, LuX } from "react-icons/lu";
 import { cn } from "@/utils/cn";
 import Link from "next/link";
 import { INavItem } from "@/interfaces";
@@ -12,7 +13,9 @@ const sectionIdFromLink = (link: string) => {
   return id || "home";
 };
 
-const FloatingNavbar = ({
+const ease = [0.22, 1, 0.36, 1] as const;
+
+const Header = ({
   navItems,
   className,
 }: {
@@ -22,6 +25,10 @@ const FloatingNavbar = ({
   const [activeLink, setActiveLink] = useState<string>(navItems[0]?.link ?? "/");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // The last item (Contact) becomes the one button; the rest are quiet links.
+  const contactItem = navItems.find((item) => item.link.includes("contact"));
+  const linkItems = navItems.filter((item) => item !== contactItem);
 
   // Highlight whichever section is currently in view.
   useEffect(() => {
@@ -48,9 +55,8 @@ const FloatingNavbar = ({
     return () => observer.disconnect();
   }, [navItems]);
 
-  // Solidify the bar's background once the user has scrolled past the hero.
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -63,99 +69,71 @@ const FloatingNavbar = ({
 
   return (
     <>
-      <motion.header
-        initial={{ opacity: 0, y: -24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      <header
         className={cn(
-          "fixed top-0 inset-x-0 z-[5000] border-b transition-all duration-500",
+          "fixed top-0 inset-x-0 z-[5000] border-b transition-colors duration-200",
           scrolled
-            ? "border-[var(--primaryColor)]/15 bg-[var(--background)]/90 backdrop-blur-2xl shadow-[0_10px_40px_rgba(0,0,0,0.55)]"
+            ? "border-[var(--hairline)] bg-[var(--background)]/90 backdrop-blur-md"
             : "border-transparent bg-transparent",
           className
         )}
       >
-        <div
-          className={cn(
-            "flex items-center justify-between px-5 sm:px-8 lg:px-14 transition-all duration-500",
-            scrolled ? "py-3" : "py-4 sm:py-5"
-          )}
-        >
-          {/* Brand lockup — free-standing, not caged in a small badge */}
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
           <Link
             href="/"
             onClick={() => handleLinkClick(navItems[0]?.link ?? "/")}
-            className="flex items-center gap-3 shrink-0 group"
+            className="flex items-center gap-3 shrink-0"
             title="Darshil Thummar"
           >
-            <DTMark className="w-10 h-10 sm:w-11 sm:h-11 text-[var(--primaryColor)] transition-transform duration-300 group-hover:scale-105" />
-            <span className="hidden sm:flex flex-col leading-none">
-              <span className="font-display text-base sm:text-lg tracking-[0.08em] text-white">
-                DARSHIL<span className="text-[var(--primaryColor)]">.</span>
-              </span>
-              <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/45 mt-1">
-                SDE II
-              </span>
+            <DTMark className="h-7 w-7 text-[var(--primaryColor)]" />
+            <span className="text-[16px] font-medium leading-none text-primary">
+              Darshil Thummar
             </span>
           </Link>
 
-          {/* Desktop nav pill */}
-          <div className="hidden sm:flex items-center gap-1 rounded-full border border-[var(--primaryColor)]/15 bg-[var(--background)]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] px-2 py-2">
-            {navItems.map((navItem, idx) => {
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main">
+            {linkItems.map((navItem) => {
               const isActive = activeLink === navItem.link;
               return (
                 <Link
-                  key={`link-${idx}`}
+                  key={navItem.link}
                   href={navItem.link}
                   onClick={() => handleLinkClick(navItem.link)}
+                  aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative px-4 py-2 rounded-full text-xs font-mono tracking-widest uppercase transition-colors duration-300",
-                    isActive ? "text-black" : "text-white/70 hover:text-white"
+                    "h-9 px-3 inline-flex items-center rounded-lg text-[14px] transition-colors duration-150",
+                    isActive
+                      ? "text-primary bg-[var(--raised)]"
+                      : "text-secondary hover:text-primary"
                   )}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      className="absolute inset-0 rounded-full bg-[var(--primaryColor)]"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative z-10">{navItem.name}</span>
+                  {navItem.name}
                 </Link>
               );
             })}
-          </div>
+            {contactItem && (
+              <Link
+                href={contactItem.link}
+                onClick={() => handleLinkClick(contactItem.link)}
+                className="btn btn-primary btn-sm ml-3"
+              >
+                Get in touch
+              </Link>
+            )}
+          </nav>
 
-          {/* Mobile trigger */}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="sm:hidden relative w-10 h-10 flex items-center justify-center text-white rounded-full border border-[var(--primaryColor)]/20 bg-[var(--background)]/70 backdrop-blur-xl"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--hairline-strong)] bg-[var(--raised)] text-primary"
           >
-            <span className="relative w-5 h-3.5 flex flex-col justify-between">
-              <motion.span
-                animate={mobileOpen ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="block h-[1.5px] w-full bg-current origin-center"
-              />
-              <motion.span
-                animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-                transition={{ duration: 0.15 }}
-                className="block h-[1.5px] w-full bg-current"
-              />
-              <motion.span
-                animate={mobileOpen ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="block h-[1.5px] w-full bg-current origin-center"
-              />
-            </span>
+            {mobileOpen ? <LuX size={18} strokeWidth={1.5} /> : <LuMenu size={18} strokeWidth={1.5} />}
           </button>
         </div>
-      </motion.header>
+      </header>
 
-      {/* Mobile dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -165,34 +143,35 @@ const FloatingNavbar = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease }}
               onClick={() => setMobileOpen(false)}
-              className="sm:hidden fixed inset-0 z-[4998] bg-black/40 backdrop-blur-sm"
+              className="md:hidden fixed inset-0 z-[4998] bg-black/50"
             />
-            <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.97 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="sm:hidden fixed top-[4.75rem] inset-x-4 z-[4999] rounded-3xl border border-[var(--primaryColor)]/20 bg-[var(--background)]/95 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] p-3"
+            <motion.nav
+              aria-label="Mobile"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease }}
+              className="md:hidden fixed top-[72px] inset-x-4 z-[4999] card p-2"
             >
-              {navItems.map((navItem, idx) => {
+              {navItems.map((navItem) => {
                 const isActive = activeLink === navItem.link;
                 return (
                   <Link
-                    key={`mobile-link-${idx}`}
+                    key={`mobile-${navItem.link}`}
                     href={navItem.link}
                     onClick={() => handleLinkClick(navItem.link)}
                     className={cn(
-                      "flex items-center gap-3 px-4 py-3 rounded-2xl font-mono text-sm uppercase tracking-widest transition-colors",
-                      isActive ? "bg-[var(--primaryColor)] text-black" : "text-white/80 hover:bg-white/5"
+                      "flex h-11 items-center px-3 rounded-lg text-[15px] transition-colors duration-150",
+                      isActive ? "bg-[var(--raised)] text-primary" : "text-secondary hover:text-primary"
                     )}
                   >
-                    <i className={navItem.icon} />
                     {navItem.name}
                   </Link>
                 );
               })}
-            </motion.div>
+            </motion.nav>
           </>
         )}
       </AnimatePresence>
@@ -200,4 +179,4 @@ const FloatingNavbar = ({
   );
 };
 
-export default FloatingNavbar;
+export default Header;
