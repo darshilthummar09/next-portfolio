@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LuMenu, LuX } from "react-icons/lu";
 import { cn } from "@/utils/cn";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { INavItem } from "@/interfaces";
 import DTMark from "./DTMark";
 
@@ -22,6 +23,7 @@ const Header = ({
   navItems: INavItem[];
   className?: string;
 }) => {
+  const pathname = usePathname();
   const [activeLink, setActiveLink] = useState<string>(navItems[0]?.link ?? "/");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -30,7 +32,8 @@ const Header = ({
   const contactItem = navItems.find((item) => item.link.includes("contact"));
   const linkItems = navItems.filter((item) => item !== contactItem);
 
-  // Highlight whichever section is currently in view.
+  // Highlight whichever section is currently in view. Re-runs on navigation,
+  // because the header stays mounted while the home sections come and go.
   useEffect(() => {
     const sections = navItems
       .map((item) => document.getElementById(sectionIdFromLink(item.link)))
@@ -53,7 +56,7 @@ const Header = ({
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [navItems]);
+  }, [navItems, pathname]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -93,7 +96,7 @@ const Header = ({
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Main">
             {linkItems.map((navItem) => {
-              const isActive = activeLink === navItem.link;
+              const isActive = pathname === "/" && activeLink === navItem.link;
               return (
                 <Link
                   key={navItem.link}
@@ -156,7 +159,7 @@ const Header = ({
               className="md:hidden fixed top-[72px] inset-x-4 z-[4999] card p-2"
             >
               {navItems.map((navItem) => {
-                const isActive = activeLink === navItem.link;
+                const isActive = pathname === "/" && activeLink === navItem.link;
                 return (
                   <Link
                     key={`mobile-${navItem.link}`}

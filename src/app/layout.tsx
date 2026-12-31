@@ -176,8 +176,8 @@ export default function RootLayout({
               ],
               worksFor: {
                 "@type": "Organization",
-                name: "Sparkle Infotech",
-                url: "https://sparkleinfotech.com/",
+                name: "Codewinglet Private Limited",
+                url: "https://www.codewinglet.com/",
               },
               address: {
                 "@type": "PostalAddress",
@@ -185,7 +185,7 @@ export default function RootLayout({
                 addressCountry: "IN",
               },
               description:
-                "Darshil Thummar is a passionate Full Stack Developer with 1.5 years of experience specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js). Skilled in building fast, scalable, and responsive web applications, Darshil excels at combining modern front-end technologies with solid back-end solutions. Currently working as a Full Stack Developer at Sparkle Infotech, he focuses on delivering high-performance digital experiences with a user-centric approach. Darshil is constantly learning and exploring new technologies such as Next.js, PostgreSQL, and modern development practices. Open to exciting opportunities, remote roles, and collaborations with forward-thinking teams.",
+                "Darshil Thummar is a passionate Full Stack Developer with 1.5 years of experience specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js). Skilled in building fast, scalable, and responsive web applications, Darshil excels at combining modern front-end technologies with solid back-end solutions. Currently working as a Software Development Engineer II at Codewinglet, he focuses on delivering high-performance digital experiences with a user-centric approach. Darshil is constantly learning and exploring new technologies such as Next.js, PostgreSQL, and modern development practices. Open to exciting opportunities, remote roles, and collaborations with forward-thinking teams.",
             }),
           }}
         />

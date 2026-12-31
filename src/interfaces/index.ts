@@ -61,6 +61,30 @@ export interface IProjectItem {
   about?: string;
 }
 
+export interface IClientProjectChallenge {
+  title: string;
+  problem: string;
+  contribution: string;
+}
+
+/** Work delivered for an employer's client. Kept apart from IProjectItem because
+ * there is no repository, and a public link only exists with written permission. */
+export interface IClientProject {
+  slug: string;
+  title: string;
+  client: string;
+  employer: string;
+  role: string;
+  engagement: string;
+  summary: string;
+  overview: string;
+  responsibilities: string[];
+  challenges: IClientProjectChallenge[];
+  tags: string[];
+  /** Leave unset until the client has agreed in writing to be identified. */
+  publicUrl?: string;
+}
+
 export type IServiceItem = {
   id: number | string;
   title: string;

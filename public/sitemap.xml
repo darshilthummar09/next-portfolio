@@ -21,4 +21,12 @@
     <changefreq>monthly</changefreq>
   </url>
 
+  <!-- Client work case study -->
+  <url>
+    <loc>https://darshilthummar.vercel.app/work/iot-asset-management-platform</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
 </urlset>
